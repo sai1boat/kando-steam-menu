@@ -7,9 +7,9 @@ import requests
 import json
 
 # --- CONFIGURATION ---
-STEAM_API_KEY = ""
-STEAM_ID = ""
-MAIN_KANDO_CONFIG = ""
+STEAM_API_KEY = "EB3F7DB4EB17019AAEA93766AD11F4FC"
+STEAM_ID = "76561197985514753"
+MAIN_KANDO_CONFIG = "C:\\Users\\ibowk\\AppData\\Roaming\\kando\\menus.json"
 # ---------------------
 # --- NO NEED TO CHANGE THESE ---
 DOWNLOAD_ICONS = True  # Set False if you only want URLs
@@ -213,7 +213,6 @@ def insert_recent_games_submenu(kando_json_dict, api_key, steam_id):
 
 
 def main():
-    populate_emoji_pool()
     games = get_owned_games(STEAM_API_KEY, STEAM_ID)
     list_of_games_json = create_list_of_games_json(games, DOWNLOAD_ICONS)
     with open(OUTPUT_CONFIG, "w", encoding="utf-8") as f:
