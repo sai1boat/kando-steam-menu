@@ -7,9 +7,9 @@ import requests
 import json
 
 # --- CONFIGURATION ---
-STEAM_API_KEY = "EB3F7DB4EB17019AAEA93766AD11F4FC"
-STEAM_ID = "76561197985514753"
-MAIN_KANDO_CONFIG = "C:\\Users\\ibowk\\AppData\\Roaming\\kando\\menus.json"
+STEAM_API_KEY = ""
+STEAM_ID = ""
+MAIN_KANDO_CONFIG = ""
 # ---------------------
 # --- NO NEED TO CHANGE THESE ---
 DOWNLOAD_ICONS = True  # Set False if you only want URLs
@@ -100,6 +100,14 @@ def create_list_of_games_json(games, download=False):
 
         })
     return config
+
+
+def group_by_letter(name):
+    if not name:
+        return "Other"
+    first_char = name[0].upper()
+    return first_char if 'A' <= first_char <= 'Z' else "Other"
+
 
 
 def create_sorted_paginated_games_submenus(json_input, max_items_per_menu=30):
