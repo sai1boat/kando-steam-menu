@@ -101,30 +101,6 @@ def create_list_of_games_json(games, download=False):
         })
     return config
 
-###########################################################################################
-def group_letter_old(name):
-    """Returns group name (A-H, I-P, Q-Z) based on first letter of game name."""
-    if not name:
-        return "Other"
-    first_char = name[0].upper()
-    if 'A' <= first_char <= 'H':
-        return 'A-H'
-    elif 'I' <= first_char <= 'P':
-        return 'I-P'
-    elif 'Q' <= first_char <= 'Z':
-        return 'Q-Z'
-    else:
-        return 'Other'
-
-
-
-def group_by_letter(name):
-    if not name:
-        return "Other"
-    first_char = name[0].upper()
-    return first_char if 'A' <= first_char <= 'Z' else "Other"
-
-
 
 def create_sorted_paginated_games_submenus(json_input, max_items_per_menu=30):
     """
