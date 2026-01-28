@@ -5,11 +5,13 @@ from collections import defaultdict
 
 import requests
 import json
+import dotenv
 
 # --- CONFIGURATION ---
-STEAM_API_KEY = ""
-STEAM_ID = ""
-MAIN_KANDO_CONFIG = ""
+# create a .env file with 3 parameters:
+STEAM_API_KEY=""
+STEAM_ID=""
+MAIN_KANDO_CONFIG=""
 # ---------------------
 # --- NO NEED TO CHANGE THESE ---
 DOWNLOAD_ICONS = True  # Set False if you only want URLs
@@ -262,4 +264,9 @@ def assign_random_emojis_for_letters(letters):
 ################################
 
 if __name__ == "__main__":
+    dotenv.load_dotenv()
+    STEAM_ID = os.getenv("STEAM_ID")
+    STEAM_API_KEY = os.getenv("STEAM_API_KEY")
+    MAIN_KANDO_CONFIG = os.getenv("MAIN_KANDO_CONFIG")
+
     main()
